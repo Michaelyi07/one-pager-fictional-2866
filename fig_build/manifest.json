@@ -1,0 +1,8 @@
+{
+  "name": "S1-BRAND-019 One-Pager Builder v1",
+  "api": "1.0.0",
+  "editorType": ["figma"],
+  "main": "code.js",
+  "networkAccess": {"allowedDomains": ["none"]},
+  "id": "s1-brand-019-one-pager-builder"
+}

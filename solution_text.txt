@@ -1,0 +1,67 @@
+DELIVERY — Public repo (anonymously retrievable): https://github.com/Michaelyi07/one-pager-fictional-2866
+Commit: @HEAD@ (short @HEAD7@), branch main. All files below are tracked and retrievable without login.
+
+Deliverables — tracked at commit @HEAD7@:
+- Membership One-Pager.fig — editable Figma source: A4 frame, 6 blocks, every block an editable text layer named BLOCK_B1..B6 (no flattened text). Built with the plugin in fig_build/.
+- evidence/one_pager_a4.pdf — print-ready A4 export, 1 page, MediaBox 0 0 594.96 841.92 pt.
+- master/one_pager.html — editable HTML master (A4, CSS-variable driven), rendered from content.json.
+- content.json — single source of truth: 6 blocks and 9 placeholders.
+- placeholder_registry.csv — 9 tokens with token, block_id, replaced_by, owner, status.
+- manifest.json — block ids/keys, word count, disclaimer, page geometry.
+- fig_build/{code.js,manifest.json,ui.html} — Figma plugin to rebuild the .fig.
+- tools/{render_master.py,verify_gates.py} — rebuild and verification scripts.
+- verification/VERIFICATION.md, verification/gate_log.txt — real outputs with environment/versions.
+- evidence/fig_build_report.png — screenshot of the Figma Build Report page (raw output).
+- evidence/html_master_preview.png — visual preview of the A4 master.
+- README.md — run, rebuild and acceptance mapping.
+
+AC mapping — client acceptance criteria quoted verbatim:
+
+AC1: "Contains 6 content blocks"
+Exactly six blocks with fixed ids B1..B6; page title is short-form "Membership Space Platform" with the descriptor on the subtitle line to avoid any right-edge clipping., one-to-one with the brief:
+B1 brand_proposition (one-line, 12 words): "A resource connection platform where XX member companies turn space into opportunity."
+B2 core_values (exactly 3): 01 Trusted — vetted community of XX member companies; 02 Connected — XX partner organizations in XX industries; 03 Actionable — clear workflow from introduction to follow-up.
+B3 member_benefits: verified member profile visible to XX peer companies; XX curated resource matches per quarter; SOP workbench and knowledge base; mini-program member portal and dashboard.
+B4 space_online_fit: offline XX sqm space for face-to-face trust; online data middle platform + CRM, resource matching, SOP workbench, mini-program portal; one loop between in-person and online.
+B5 join_process (numbered): 1 apply; 2 review and alignment call (XX working days); 3 membership confirmation and portal onboarding; 4 first resource match within XX working days.
+B6 contact_placeholder: https://example.invalid, contact@example.invalid, Messaging ID example_invalid, address XX, XX District, XX City.
+Manifest declares block_count=6 and block_ids exactly [B1..B6]. HTML sections carry data-block B1..B6. Figma build report: "FINAL done, errors=0 blocks=6 text_layers=25 placeholders=9".
+Raw output: [PASS] G1 block_count==6 and ids B1..B6 | count=6 ids=['B1', 'B2', 'B3', 'B4', 'B5', 'B6']; [PASS] G1b B1 one-line <=25 words | words=12; [PASS] G1c B2 exactly 3 core values | items=3; [PASS] G1d all 6 blocks non-empty | blocks=6.
+
+AC2: "All data is clearly placeholder"
+Every figure uses an XX-style token. Nine distinct tokens are registered in placeholder_registry.csv with block_id, replaced_by, owner and status=placeholder: XX member companies; XX companies; XX partner organizations; XX industries; XX peer companies; XX curated resource matches per quarter; XX sqm; XX working days; XX, XX District, XX City. Contact endpoints use the reserved example.invalid domain. A fixed disclaimer sits on the page: "All figures below are fictional demonstration placeholders pending client-confirmed data." No concrete number appears in the copy: digits present are only structural block/value/step identifiers 01, 02, 03, 1..6. G2 confirmed 9/9 registered tokens occur in the copy with zero unregistered. G4 brand/client scan: hits=[].
+Raw output: [PASS] G2 registry closed loop | rows=9 unique=9 missing=[]; [PASS] G2b disclaimer present; [PASS] G2c no concrete figures / real data | disallowed=[]; [PASS] G4 no real client/brand identifiers | hits=[].
+
+AC3: "Editable source file provided"
+Membership One-Pager.fig is an editable Figma source (86,193 bytes; valid ZIP containing canvas.fig with fig-kiwi magic, thumbnail.png, meta.json). The plugin source creates a real text layer for every block via figma.createText() with names BLOCK_<id>_<key>, BLOCK_<id>_heading and BLOCK_<id>_line_N; text is never flattened into images. The live desktop run returned errors=0, blocks=6, text_layers=25. The PDF is export-only. master/one_pager.html is a second editable source driven by CSS variables.
+Raw output: [PASS] G3 editable Figma source (.fig) | figkiwi=True report=True text_layers_in_source=True; [PASS] G3b print-ready A4 PDF (1 page) | pages=1 mediabox=[b'0 0 594.95996 841.91998']; [PASS] G5 verification log present.
+
+Verification record — real commands and raw output (environment: Windows AMD64; Python 3.13.14; Chrome headless PDF; Figma desktop app-126.12.8 plugin API 1.0.0; verification uses Python stdlib only):
+
+Command: python tools/render_master.py
+wrote master\one_pager.html
+blocks 6 bytes 5745
+
+Command: chrome --headless --print-to-pdf=... master/one_pager.html
+107260 bytes written to file .../evidence/one_pager_a4.pdf
+
+Command: python tools/verify_gates.py
+[PASS] G1 block_count==6 and ids B1..B6 | count=6 ids=['B1', 'B2', 'B3', 'B4', 'B5', 'B6']
+[PASS] G1b B1 one-line <=25 words | words=12
+[PASS] G1c B2 exactly 3 core values | items=3
+[PASS] G1d all 6 blocks non-empty | blocks=6
+[PASS] G2 registry closed loop | rows=9 unique=9 missing=[]
+[PASS] G2b disclaimer present | disclaimer found in html and manifest
+[PASS] G2c no concrete figures / real data | disallowed=[]
+[PASS] G3 editable Figma source (.fig) | figkiwi=True report=True text_layers_in_source=True
+[PASS] G3b print-ready A4 PDF (1 page) | pages=1 mediabox A4
+[PASS] G4 no real client/brand identifiers | hits=[]
+[PASS] G5 verification log present
+SUMMARY gates=11 pass=11 blocks=6 placeholders=9
+PASS 11/11
+Exit code: 0.
+
+Figma plugin live run (verbatim from evidence/fig_build_report.txt):
+FINAL done, errors=0 blocks=6 text_layers=25 placeholders=9
+
+Confidentiality: all data fictional; no client name, real person, company or brand appears; contact uses reserved example.invalid; no third-party assets. One revision covers block copy, placeholder tokens and layout within this ticket.

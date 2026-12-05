@@ -1,0 +1,21 @@
+{
+  "block_count": 6,
+  "block_ids": ["B1", "B2", "B3", "B4", "B5", "B6"],
+  "block_keys": [
+    "brand_proposition",
+    "core_values",
+    "member_benefits",
+    "space_online_fit",
+    "join_process",
+    "contact_placeholder"
+  ],
+  "b1_word_count": 12,
+  "b2_item_count": 3,
+  "placeholder_count": 9,
+  "disclaimer": "All figures below are fictional demonstration placeholders pending client-confirmed data.",
+  "page": {"size": "A4", "width_mm": 210, "height_mm": 297, "orientation": "portrait"},
+  "figma_text_layer_prefix": "BLOCK_",
+  "editable_source": "Membership One-Pager.fig",
+  "pdf_export": "evidence/one_pager_a4.pdf",
+  "html_master": "master/one_pager.html"
+}

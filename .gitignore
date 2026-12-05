@@ -1,0 +1,3 @@
+evidence/submit_*.py
+*.pyc
+__pycache__/

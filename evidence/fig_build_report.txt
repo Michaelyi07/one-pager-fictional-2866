@@ -1,0 +1,19 @@
+START v1 font=Noto Sans SC
+cleanup done (nodes only)
+block B1 done lines=1
+block B2 done lines=3
+block B3 done lines=4
+block B4 done lines=3
+block B5 done lines=4
+block B6 done lines=2
+PLACEHOLDERS=8
+TOK XX member companies
+TOK XX companies
+TOK XX partner organizations
+TOK XX industries
+TOK XX peer companies
+TOK XX curated resource matches per quarter
+TOK XX sqm
+TOK XX working days
+TOK XX, XX District, XX City
+FINAL done, errors=0 blocks=6 text_layers=25 placeholders=9

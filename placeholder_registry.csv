@@ -1,0 +1,10 @@
+token,block_id,replaced_by,owner,status
+XX member companies,B1,confirmed member count,client marketing,placeholder
+XX companies,B2,confirmed member community size,client marketing,placeholder
+XX partner organizations,B2,confirmed partner count,client BD,placeholder
+XX industries,B2,confirmed industry coverage,client BD,placeholder
+XX peer companies,B3,confirmed network size,client marketing,placeholder
+XX curated resource matches per quarter,B3,confirmed match cadence,client operations,placeholder
+XX sqm,B4,confirmed venue area,client operations,placeholder
+XX working days,B5,confirmed review SLA,client operations,placeholder
+"XX, XX District, XX City",B6,confirmed address,client marketing,placeholder

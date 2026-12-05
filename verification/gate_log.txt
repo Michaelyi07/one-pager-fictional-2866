@@ -1,0 +1,13 @@
+[PASS] G1 block_count==6 and ids B1..B6 | count=6 ids=['B1', 'B2', 'B3', 'B4', 'B5', 'B6']
+[PASS] G1b B1 one-line <=25 words | words=12
+[PASS] G1c B2 exactly 3 core values | items=3
+[PASS] G1d all 6 blocks non-empty | blocks=6
+[PASS] G2 registry closed loop | rows=9 unique=9 missing=[]
+[PASS] G2b disclaimer present | disclaimer found in html and manifest
+[PASS] G2c no concrete figures / real data | all_digits=['01', '02', '03', '1', '2', '3', '4', '5', '6'] disallowed=[]
+[PASS] G3 editable Figma source (.fig) | file=Membership One-Pager.fig bytes=86193 figkiwi=True report=True text_layers_in_source=True
+[PASS] G3b print-ready A4 PDF (1 page) | bytes=107260 pages=1 mediabox=[b'0 0 594.95996 841.91998']
+[PASS] G4 no real client/brand identifiers | hits=[]
+[PASS] G5 verification log present | bytes=3132
+SUMMARY gates=11 pass=11 blocks=6 placeholders=9
+PASS 11/11

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Membership Space Platform</title>
+<style>
+:root{
+  --ink:#16243A; --accent:#C0563A; --muted:#5B6B80; --line:#C9D2DE;
+  --paper:#FFFFFF; --panel:#F4F7FA; --head-size:9.5pt; --body-size:9pt;
+}
+@page{ size:A4 portrait; margin:0; }
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:"Noto Sans SC","Microsoft YaHei",Arial,sans-serif;
+  color:var(--ink); background:var(--paper);
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.page{
+  width:210mm; height:297mm; padding:14mm 15mm 12mm 15mm;
+  display:flex; flex-direction:column; gap:3.2mm; position:relative;
+}
+header{border-bottom:1.6pt solid var(--ink); padding-bottom:2.6mm;}
+.kicker{font-size:7.6pt; letter-spacing:2.2pt; color:var(--accent); font-weight:700;}
+h1{font-size:19pt; line-height:1.15; margin:1.4mm 0 0.8mm; font-weight:800;}
+.sub{font-size:9.2pt; color:var(--muted); margin:0;}
+.block{break-inside:avoid;}
+.h{font-size:var(--head-size); letter-spacing:1.3pt; color:var(--accent);
+   font-weight:800; margin:0 0 1.6mm; padding-bottom:1mm; border-bottom:0.5pt solid var(--line);}
+.prop{font-size:12pt; line-height:1.35; font-weight:700; margin:0;}
+.values{display:flex; gap:3mm;}
+.value{flex:1; background:var(--panel); border-top:2pt solid var(--accent);
+       padding:2.2mm 2.4mm; display:flex; gap:2mm;}
+.vnum{font-size:11pt; font-weight:800; color:var(--accent); line-height:1;}
+.vtitle{font-size:9.6pt; font-weight:800; margin-bottom:0.8mm;}
+.vbody{font-size:8.2pt; line-height:1.35; color:var(--muted);}
+ul{margin:0; padding-left:4.2mm;}
+li{font-size:var(--body-size); line-height:1.42; margin-bottom:0.9mm;}
+.split{display:flex; gap:4mm;}
+.split > div{flex:1;}
+.online-tags{font-size:8pt; color:var(--muted); line-height:1.5;}
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:0.6mm 4mm;}
+.contact-grid li{list-style:none; padding-left:0; font-size:8.4pt; margin-bottom:0.5mm;}
+footer{margin-top:auto; border-top:0.5pt solid var(--line); padding-top:2mm;
+       display:flex; justify-content:space-between; gap:4mm; align-items:flex-end;}
+.disc{font-size:7pt; color:var(--muted); line-height:1.35; max-width:150mm;}
+.tag{font-size:7pt; letter-spacing:1pt; color:var(--accent); font-weight:700;}
+@media print{ .page{width:210mm;height:297mm;} }
+</style></head><body>
+<div class="page">
+  <header>
+    <div class="kicker">MEMBERSHIP SPACE PLATFORM · EXTERNAL INTRODUCTION</div>
+    <h1>Membership Space Platform</h1>
+    <p class="sub">External Introduction · From venue operator to industrial resource connection platform</p>
+  </header>
+
+  <section class="block" data-block="B1">
+    <div class="h">B1 · OUR PROPOSITION</div>
+    <p class="prop">A resource connection platform where XX member companies turn space into opportunity.</p>
+  </section>
+
+  <section class="block" data-block="B2">
+    <div class="h">B2 · THREE CORE VALUES</div>
+    <div class="values">
+        <div class="value"><span class="vnum">01</span><div><div class="vtitle">Trusted</div><div class="vbody">A vetted member community of XX companies, built on verified profiles.</div></div></div>
+        <div class="value"><span class="vnum">02</span><div><div class="vtitle">Connected</div><div class="vbody">Demand and supply matched across XX partner organizations in XX industries.</div></div></div>
+        <div class="value"><span class="vnum">03</span><div><div class="vtitle">Actionable</div><div class="vbody">From introduction to follow-up, every opportunity moves through a clear workflow.</div></div></div>
+    </div>
+  </section>
+
+  <div class="split">
+    <section class="block" data-block="B3">
+      <div class="h">B3 · WHAT MEMBERS GAIN</div>
+      <ul>
+        <li class="benefit">A verified member profile visible to XX peer companies</li>
+        <li class="benefit">XX curated resource matches per quarter</li>
+        <li class="benefit">An SOP workbench and knowledge base for repeatable execution</li>
+        <li class="benefit">A mini-program member portal and a dashboard for visibility</li>
+      </ul>
+    </section>
+    <section class="block" data-block="B4">
+      <div class="h">B4 · SPACE × ONLINE</div>
+      <ul>
+        <li class="fit">Offline — XX sqm of meeting, event and demonstration space for face-to-face trust</li>
+        <li class="fit">Online — data middle platform and CRM, resource matching, SOP workbench, mini-program portal</li>
+        <li class="fit">One loop — every in-person meeting is captured online; every online match can meet in space</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="split">
+    <section class="block" data-block="B5">
+      <div class="h">B5 · HOW TO JOIN</div>
+      <ul>
+        <li class="step">1  Submit an application via the contact channel below</li>
+        <li class="step">2  Profile review and alignment call (XX working days)</li>
+        <li class="step">3  Membership confirmation and portal onboarding</li>
+        <li class="step">4  First resource match within XX working days</li>
+      </ul>
+    </section>
+    <section class="block" data-block="B6">
+      <div class="h">B6 · CONTACT</div>
+      <ul class="contact-grid">
+        <li class="contact">Website: https://example.invalid</li>
+        <li class="contact">Email: contact@example.invalid</li>
+        <li class="contact">Messaging ID: example_invalid</li>
+        <li class="contact">Address: XX, XX District, XX City</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    <div class="disc">All figures below are fictional demonstration placeholders pending client-confirmed data.</div>
+    <div class="tag">FICTIONAL DATA VERSION</div>
+  </footer>
+</div>
+</body></html>

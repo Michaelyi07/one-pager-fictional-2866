@@ -1,0 +1,81 @@
+{
+  "doc": {
+    "title": "Membership Space Platform",
+    "subtitle": "External Introduction · From venue operator to industrial resource connection platform",
+    "disclaimer": "All figures below are fictional demonstration placeholders pending client-confirmed data."
+  },
+  "blocks": [
+    {
+      "id": "B1",
+      "key": "brand_proposition",
+      "heading": "OUR PROPOSITION",
+      "lines": [
+        "A resource connection platform where XX member companies turn space into opportunity."
+      ]
+    },
+    {
+      "id": "B2",
+      "key": "core_values",
+      "heading": "THREE CORE VALUES",
+      "items": [
+        {"n": "01", "title": "Trusted", "body": "A vetted member community of XX companies, built on verified profiles."},
+        {"n": "02", "title": "Connected", "body": "Demand and supply matched across XX partner organizations in XX industries."},
+        {"n": "03", "title": "Actionable", "body": "From introduction to follow-up, every opportunity moves through a clear workflow."}
+      ]
+    },
+    {
+      "id": "B3",
+      "key": "member_benefits",
+      "heading": "WHAT MEMBERS GAIN",
+      "items": [
+        "A verified member profile visible to XX peer companies",
+        "XX curated resource matches per quarter",
+        "An SOP workbench and knowledge base for repeatable execution",
+        "A mini-program member portal and a dashboard for visibility"
+      ]
+    },
+    {
+      "id": "B4",
+      "key": "space_online_fit",
+      "heading": "SPACE × ONLINE",
+      "items": [
+        "Offline — XX sqm of meeting, event and demonstration space for face-to-face trust",
+        "Online — data middle platform and CRM, resource matching, SOP workbench, mini-program portal",
+        "One loop — every in-person meeting is captured online; every online match can meet in space"
+      ]
+    },
+    {
+      "id": "B5",
+      "key": "join_process",
+      "heading": "HOW TO JOIN",
+      "items": [
+        "1  Submit an application via the contact channel below",
+        "2  Profile review and alignment call (XX working days)",
+        "3  Membership confirmation and portal onboarding",
+        "4  First resource match within XX working days"
+      ]
+    },
+    {
+      "id": "B6",
+      "key": "contact_placeholder",
+      "heading": "CONTACT",
+      "items": [
+        "Website: https://example.invalid",
+        "Email: contact@example.invalid",
+        "Messaging ID: example_invalid",
+        "Address: XX, XX District, XX City"
+      ]
+    }
+  ],
+  "placeholders": [
+    {"token": "XX member companies", "block_id": "B1", "replaced_by": "confirmed member count", "owner": "client marketing"},
+    {"token": "XX companies", "block_id": "B2", "replaced_by": "confirmed member community size", "owner": "client marketing"},
+    {"token": "XX partner organizations", "block_id": "B2", "replaced_by": "confirmed partner count", "owner": "client BD"},
+    {"token": "XX industries", "block_id": "B2", "replaced_by": "confirmed industry coverage", "owner": "client BD"},
+    {"token": "XX peer companies", "block_id": "B3", "replaced_by": "confirmed network size", "owner": "client marketing"},
+    {"token": "XX curated resource matches per quarter", "block_id": "B3", "replaced_by": "confirmed match cadence", "owner": "client operations"},
+    {"token": "XX sqm", "block_id": "B4", "replaced_by": "confirmed venue area", "owner": "client operations"},
+    {"token": "XX working days", "block_id": "B5", "replaced_by": "confirmed review SLA", "owner": "client operations"},
+    {"token": "XX, XX District, XX City", "block_id": "B6", "replaced_by": "confirmed address", "owner": "client marketing"}
+  ]
+}
