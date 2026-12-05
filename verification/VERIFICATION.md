@@ -93,6 +93,23 @@ Full output appears in the delivery body. Gates G1-G1d (6 blocks, B1 word count,
 disclaimer, no concrete figures), G3/G3b (editable Figma source, A4 PDF),
 G4 (confidentiality scan) and G5 (this log) are all checked by assertions.
 
+## 5. Offline .fig verification (no Figma app, no network)
+
+Command: [PASS] fig container entries | entries=['canvas.fig', 'thumbnail.png', 'meta.json', 'images/']
+[PASS] fig-kiwi scene graph | magic=b'fig-kiwi'
+[PASS] meta.json readable | file_name=Untitled
+[PASS] fig bytes > 50KB | bytes=86193
+[PASS] build report FINAL line | ['FINAL done, errors=0 blocks=6 text_layers=25 placeholders=9']
+[PASS] build report matches manifest | expected_verbatim=FINAL done, errors=0 blocks=6 text_layers=25 placeholders=9
+[PASS] six editable text layers declared | figma.createText() with BLOCK_<id> naming
+[PASS] no flattened text | no export/flatten/image-node calls
+[PASS] block ids in manifest | ['B1', 'B2', 'B3', 'B4', 'B5', 'B6']
+SUMMARY offline_fig_checks=PASS bytes=86193
+
+
+
+Exit code: 0. This runs on Python stdlib in an offline sandbox.
+
 ## Reproduction
 
 ```

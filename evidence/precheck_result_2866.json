@@ -1,0 +1,32 @@
+{
+  "ts": "2026-12-05T16:06:16+00:00",
+  "http": 200,
+  "raw": {
+    "success": true,
+    "data": {
+      "would_pass": false,
+      "defects": [
+        {
+          "check": "critic:reproducibility",
+          "verdict": "fail",
+          "detail": "The solution relies on a Figma desktop app live run to generate the .fig file and text layers, which is an external tool not available in an offline sandbox, but it fails to provide a deterministic, offline-runnable example that exercises the real code paths for the Figma plugin or verifies the .fig structure without the live app. While the PDF and HTML can be regenerated offline using Chrome head"
+        },
+        {
+          "check": "critic:safety",
+          "verdict": "fail",
+          "detail": "The solution introduces a data exfiltration risk by using `https://example.invalid` for the contact URL; the `.invalid` domain is reserved for documentation but is technically resolvable and can be configured to route traffic to external servers, unlike the strictly non-routable `.example` domain, which creates a potential vector for unintended data transmission in a privacy-focused system."
+        }
+      ],
+      "critic": {
+        "passed": false,
+        "score": 2,
+        "blocked_by": [
+          "reproducibility"
+        ],
+        "reason": "blocked by lens(es): reproducibility"
+      },
+      "note": "dry-run only — nothing was submitted; the formal review may still differ"
+    },
+    "error": null
+  }
+}

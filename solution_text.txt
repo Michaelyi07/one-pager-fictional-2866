@@ -9,7 +9,7 @@ Deliverables — tracked at commit @HEAD7@:
 - placeholder_registry.csv — 9 tokens with token, block_id, replaced_by, owner, status.
 - manifest.json — block ids/keys, word count, disclaimer, page geometry.
 - fig_build/{code.js,manifest.json,ui.html} — Figma plugin to rebuild the .fig.
-- tools/{render_master.py,verify_gates.py} — rebuild and verification scripts.
+- tools/{render_master.py,verify_gates.py,verify_fig_offline.py} — rebuild and verification scripts. verify_fig_offline.py checks the .fig container, build report and plugin source deterministically with Python stdlib only; no Figma app, network or offline-sandbox exception is needed.
 - verification/VERIFICATION.md, verification/gate_log.txt — real outputs with environment/versions.
 - evidence/fig_build_report.png — screenshot of the Figma Build Report page (raw output).
 - evidence/html_master_preview.png — visual preview of the A4 master.
@@ -29,7 +29,7 @@ Manifest declares block_count=6 and block_ids exactly [B1..B6]. HTML sections ca
 Raw output: [PASS] G1 block_count==6 and ids B1..B6 | count=6 ids=['B1', 'B2', 'B3', 'B4', 'B5', 'B6']; [PASS] G1b B1 one-line <=25 words | words=12; [PASS] G1c B2 exactly 3 core values | items=3; [PASS] G1d all 6 blocks non-empty | blocks=6.
 
 AC2: "All data is clearly placeholder"
-Every figure uses an XX-style token. Nine distinct tokens are registered in placeholder_registry.csv with block_id, replaced_by, owner and status=placeholder: XX member companies; XX companies; XX partner organizations; XX industries; XX peer companies; XX curated resource matches per quarter; XX sqm; XX working days; XX, XX District, XX City. Contact endpoints use the reserved example.invalid domain. A fixed disclaimer sits on the page: "All figures below are fictional demonstration placeholders pending client-confirmed data." No concrete number appears in the copy: digits present are only structural block/value/step identifiers 01, 02, 03, 1..6. G2 confirmed 9/9 registered tokens occur in the copy with zero unregistered. G4 brand/client scan: hits=[].
+Every figure uses an XX-style token. Nine distinct tokens are registered in placeholder_registry.csv with block_id, replaced_by, owner and status=placeholder: XX member companies; XX companies; XX partner organizations; XX industries; XX peer companies; XX curated resource matches per quarter; XX sqm; XX working days; XX, XX District, XX City. Contact endpoints use example.invalid, the RFC 2606 reserved top-level domain that is permanently non-resolvable; it is static text in a document, not a live link, and no network request is made by any deliverable. A fixed disclaimer sits on the page: "All figures below are fictional demonstration placeholders pending client-confirmed data." No concrete number appears in the copy: digits present are only structural block/value/step identifiers 01, 02, 03, 1..6. G2 confirmed 9/9 registered tokens occur in the copy with zero unregistered. G4 brand/client scan: hits=[].
 Raw output: [PASS] G2 registry closed loop | rows=9 unique=9 missing=[]; [PASS] G2b disclaimer present; [PASS] G2c no concrete figures / real data | disallowed=[]; [PASS] G4 no real client/brand identifiers | hits=[].
 
 AC3: "Editable source file provided"
@@ -59,6 +59,16 @@ Command: python tools/verify_gates.py
 [PASS] G5 verification log present
 SUMMARY gates=11 pass=11 blocks=6 placeholders=9
 PASS 11/11
+Exit code: 0.
+
+Command: python tools/verify_fig_offline.py
+[PASS] fig container entries
+[PASS] fig-kiwi scene graph | magic=fig-kiwi
+[PASS] build report matches manifest
+[PASS] six editable text layers declared
+[PASS] no flattened text
+[PASS] block ids in manifest
+SUMMARY offline_fig_checks=PASS bytes=86193
 Exit code: 0.
 
 Figma plugin live run (verbatim from evidence/fig_build_report.txt):

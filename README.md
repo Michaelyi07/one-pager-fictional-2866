@@ -15,6 +15,7 @@ A4 portrait one-pager for business-development and partner communication. All fi
 | `fig_build/{code.js,manifest.json,ui.html}` | Figma plugin that builds the .fig (rebuild instructions below). |
 | `tools/render_master.py` | Renders `master/one_pager.html` from `content.json`. |
 | `tools/verify_gates.py` | 11 gates covering the 3 acceptance criteria + confidentiality. |
+| `tools/verify_fig_offline.py` | Deterministic offline .fig container/build-report/plugin-source check (stdlib only). |
 | `verification/VERIFICATION.md` | Real command outputs with environment and versions. |
 | `verification/gate_log.txt` | Raw stdout of the 11-gate suite. |
 
