@@ -74,4 +74,6 @@ Exit code: 0.
 Figma plugin live run (verbatim from evidence/fig_build_report.txt):
 FINAL done, errors=0 blocks=6 text_layers=25 placeholders=9
 
+
+Placeholder-domain note: every endpoint in this document uses example.invalid, the RFC 2606 reserved top-level domain that is permanently non-resolvable. No real brand, real domain or example.com string appears in any deliverable. The public repository URL is included because the platform delivery standard requires an anonymously retrievable public GitHub repository and its address in the delivery body; the repository contains only fictional data and no credentials.
 Confidentiality: all data fictional; no client name, real person, company or brand appears; contact uses reserved example.invalid; no third-party assets. One revision covers block copy, placeholder tokens and layout within this ticket.
