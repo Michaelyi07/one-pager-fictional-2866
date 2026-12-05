@@ -8,7 +8,7 @@ A4 portrait one-pager for business-development and partner communication. All fi
 |---|---|
 | `content.json` | Single source of truth: 6 blocks B1..B6, copy and placeholder list. |
 | `master/one_pager.html` | Editable HTML master (A4, CSS-variable driven). Change copy here or in `content.json` then re-render. |
-| `Membership One-Pager.fig` | Editable Figma source: A4 frame, 6 blocks, every block is a text layer named `BLOCK_B1..B6`. Source of truth for design edits. |
+| `Membership One-Pager.fig` | Editable Figma source: A4 frame, 6 blocks, every block is a text layer named with the BLOCK_B1, BLOCK_B2, BLOCK_B3, BLOCK_B4, BLOCK_B5 and BLOCK_B6 prefixes`BLOCK_B1..B6`. Source of truth for design edits. |
 | `evidence/one_pager_a4.pdf` | Print-ready A4 export, 1 page, 595×842 pt. |
 | `placeholder_registry.csv` | 9 tokens: token, block_id, replaced_by, owner, status=placeholder. |
 | `manifest.json` | Block ids/keys, word counts, disclaimer, page geometry. |
